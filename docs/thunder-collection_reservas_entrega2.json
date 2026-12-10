@@ -1,0 +1,174 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Grupo 23 - Entrega 2 (MySQL + Relacionamentos)",
+  "dateExported": "2026-12-09T03:55:00.000Z",
+  "version": "1.1",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "b2222222-2222-4222-8222-222222222201",
+      "colId": "d2323232-2323-4232-8232-232323232302",
+      "containerId": "",
+      "name": "1. Listar Mesas (GET 200)",
+      "url": "http://127.0.0.1:8000/api/mesas/",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-09T03:55:00.000Z",
+      "modified": "2026-12-09T03:55:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "b2222222-2222-4222-8222-222222222202",
+      "colId": "d2323232-2323-4232-8232-232323232302",
+      "containerId": "",
+      "name": "2. Criar Mesa (POST 201)",
+      "url": "http://127.0.0.1:8000/api/mesas/",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-09T03:55:00.000Z",
+      "modified": "2026-12-09T03:55:00.000Z",
+      "headers": [{"name": "Content-Type", "value": "application/json"}],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"numero\": 15,\n  \"capacidade\": 6,\n  \"area\": \"varanda\",\n  \"ativa\": true\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "b2222222-2222-4222-8222-222222222203",
+      "colId": "d2323232-2323-4232-8232-232323232302",
+      "containerId": "",
+      "name": "3. Criar Cliente (POST 201)",
+      "url": "http://127.0.0.1:8000/api/clientes/",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-09T03:55:00.000Z",
+      "modified": "2026-12-09T03:55:00.000Z",
+      "headers": [{"name": "Content-Type", "value": "application/json"}],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Mariana Costa\",\n  \"telefone\": \"85999997777\",\n  \"email\": \"mariana@exemplo.com\",\n  \"observacoes\": \"Alergia a frutos do mar\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "b2222222-2222-4222-8222-222222222204",
+      "colId": "d2323232-2323-4232-8232-232323232302",
+      "containerId": "",
+      "name": "4. Criar Garcom (POST 201)",
+      "url": "http://127.0.0.1:8000/api/garcons/",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-12-09T03:55:00.000Z",
+      "modified": "2026-12-09T03:55:00.000Z",
+      "headers": [{"name": "Content-Type", "value": "application/json"}],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Lucas Mendes\",\n  \"matricula\": \"GAR-003\",\n  \"telefone\": \"85988886666\",\n  \"turno\": \"jantar\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "b2222222-2222-4222-8222-222222222205",
+      "colId": "d2323232-2323-4232-8232-232323232302",
+      "containerId": "",
+      "name": "5. Criar Reserva com FKs (POST 201)",
+      "url": "http://127.0.0.1:8000/api/reservas/",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2026-12-09T03:55:00.000Z",
+      "modified": "2026-12-09T03:55:00.000Z",
+      "headers": [{"name": "Content-Type", "value": "application/json"}],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"mesa\": 2,\n  \"cliente\": 1,\n  \"garcom\": 1,\n  \"numero_pessoas\": 4,\n  \"data_hora\": \"2026-12-20T20:00:00-03:00\",\n  \"observacoes\": \"Jantar comemorativo\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "b2222222-2222-4222-8222-222222222206",
+      "colId": "d2323232-2323-4232-8232-232323232302",
+      "containerId": "",
+      "name": "6. Filtrar Reservas pelo Relacionamento (?mesa=2)",
+      "url": "http://127.0.0.1:8000/api/reservas/?mesa=2",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-12-09T03:55:00.000Z",
+      "modified": "2026-12-09T03:55:00.000Z",
+      "headers": [],
+      "params": [{"name": "mesa", "value": "2", "isPath": false}],
+      "tests": []
+    },
+    {
+      "_id": "b2222222-2222-4222-8222-222222222207",
+      "colId": "d2323232-2323-4232-8232-232323232302",
+      "containerId": "",
+      "name": "7. Erro 409 Conflict - Excluir Mesa em Uso (PROTECT)",
+      "url": "http://127.0.0.1:8000/api/mesas/2/",
+      "method": "DELETE",
+      "sortNum": 70000,
+      "created": "2026-12-09T03:55:00.000Z",
+      "modified": "2026-12-09T03:55:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "b2222222-2222-4222-8222-222222222208",
+      "colId": "d2323232-2323-4232-8232-232323232302",
+      "containerId": "",
+      "name": "8. Erro 400 - FK Inexistente (mesa 9999)",
+      "url": "http://127.0.0.1:8000/api/reservas/",
+      "method": "POST",
+      "sortNum": 80000,
+      "created": "2026-12-09T03:55:00.000Z",
+      "modified": "2026-12-09T03:55:00.000Z",
+      "headers": [{"name": "Content-Type", "value": "application/json"}],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"mesa\": 9999,\n  \"cliente\": 1,\n  \"numero_pessoas\": 2,\n  \"data_hora\": \"2026-12-22T20:00:00-03:00\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "b2222222-2222-4222-8222-222222222209",
+      "colId": "d2323232-2323-4232-8232-232323232302",
+      "containerId": "",
+      "name": "9. Confirmar Chegada (@action POST 200)",
+      "url": "http://127.0.0.1:8000/api/reservas/1/confirmar_chegada/",
+      "method": "POST",
+      "sortNum": 90000,
+      "created": "2026-12-09T03:55:00.000Z",
+      "modified": "2026-12-09T03:55:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "b2222222-2222-4222-8222-222222222210",
+      "colId": "d2323232-2323-4232-8232-232323232302",
+      "containerId": "",
+      "name": "10. Resumo Agregado por Area e Garcom (GET 200)",
+      "url": "http://127.0.0.1:8000/api/reservas/resumo/",
+      "method": "GET",
+      "sortNum": 100000,
+      "created": "2026-12-09T03:55:00.000Z",
+      "modified": "2026-12-09T03:55:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    }
+  ]
+}
