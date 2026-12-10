@@ -1,0 +1,110 @@
+{
+  "info": {
+    "_postman_id": "23232323-eeee-2222-cccc-000000000023",
+    "name": "Grupo 23 - Entrega 2 (MySQL + Relacionamentos)",
+    "description": "Coleção completa da Entrega 2 (Grupo 23 - Restaurante) cobrindo Mesas, Clientes, Garçons, Reservas com FKs, filtros relacionais, erro 409 Conflict (PROTECT) e resumo agregado.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Listar Mesas (GET 200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/mesas/"
+      }
+    },
+    {
+      "name": "2. Criar Mesa (POST 201)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numero\": 15,\n  \"capacidade\": 6,\n  \"area\": \"varanda\",\n  \"ativa\": true\n}"
+        },
+        "url": "http://127.0.0.1:8000/api/mesas/"
+      }
+    },
+    {
+      "name": "3. Criar Cliente (POST 201)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Mariana Costa\",\n  \"telefone\": \"85999997777\",\n  \"email\": \"mariana@exemplo.com\",\n  \"observacoes\": \"Alergia a frutos do mar\"\n}"
+        },
+        "url": "http://127.0.0.1:8000/api/clientes/"
+      }
+    },
+    {
+      "name": "4. Criar Garçom (POST 201)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Lucas Mendes\",\n  \"matricula\": \"GAR-003\",\n  \"telefone\": \"85988886666\",\n  \"turno\": \"jantar\"\n}"
+        },
+        "url": "http://127.0.0.1:8000/api/garcons/"
+      }
+    },
+    {
+      "name": "5. Criar Reserva com FKs (POST 201)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mesa\": 2,\n  \"cliente\": 1,\n  \"garcom\": 1,\n  \"numero_pessoas\": 4,\n  \"data_hora\": \"2026-12-20T20:00:00-03:00\",\n  \"observacoes\": \"Jantar comemorativo\"\n}"
+        },
+        "url": "http://127.0.0.1:8000/api/reservas/"
+      }
+    },
+    {
+      "name": "6. Filtrar Reservas pelo Relacionamento (?mesa=2)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/reservas/?mesa=2"
+      }
+    },
+    {
+      "name": "7. Erro 409 Conflict - Excluir Mesa em Uso (PROTECT)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/mesas/2/"
+      }
+    },
+    {
+      "name": "8. Erro 400 - FK Inexistente (mesa 9999)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mesa\": 9999,\n  \"cliente\": 1,\n  \"numero_pessoas\": 2,\n  \"data_hora\": \"2026-12-22T20:00:00-03:00\"\n}"
+        },
+        "url": "http://127.0.0.1:8000/api/reservas/"
+      }
+    },
+    {
+      "name": "9. Confirmar Chegada (@action POST 200)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/reservas/1/confirmar_chegada/"
+      }
+    },
+    {
+      "name": "10. Resumo Agregado por Área e Garçom (GET 200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/reservas/resumo/"
+      }
+    }
+  ]
+}
