@@ -3,7 +3,10 @@ venv/
 .venv/
 env/
 
-# Banco de dados local
+# Variaveis de ambiente com senhas reais
+.env
+
+# Banco de dados local SQLite (Entrega 1 / fallback local)
 db.sqlite3
 db.sqlite3-journal
 
@@ -12,7 +15,6 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Variáveis de ambiente e editores
-.env
+# Editores
 .vscode/
 .idea/
