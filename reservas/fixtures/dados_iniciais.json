@@ -1,0 +1,127 @@
+[
+  {
+    "model": "reservas.mesa",
+    "pk": 1,
+    "fields": {
+      "numero": 1,
+      "capacidade": 4,
+      "area": "salao",
+      "ativa": true
+    }
+  },
+  {
+    "model": "reservas.mesa",
+    "pk": 2,
+    "fields": {
+      "numero": 5,
+      "capacidade": 6,
+      "area": "varanda",
+      "ativa": true
+    }
+  },
+  {
+    "model": "reservas.mesa",
+    "pk": 3,
+    "fields": {
+      "numero": 10,
+      "capacidade": 10,
+      "area": "reservado",
+      "ativa": true
+    }
+  },
+  {
+    "model": "reservas.cliente",
+    "pk": 1,
+    "fields": {
+      "nome": "Carlos Alexandre Oliveira",
+      "telefone": "85999991111",
+      "email": "carlos@exemplo.com",
+      "observacoes": "Prefere mesa na varanda"
+    }
+  },
+  {
+    "model": "reservas.cliente",
+    "pk": 2,
+    "fields": {
+      "nome": "Mateus Frota Mesquita",
+      "telefone": "85999992222",
+      "email": "mateus@exemplo.com",
+      "observacoes": ""
+    }
+  },
+  {
+    "model": "reservas.cliente",
+    "pk": 3,
+    "fields": {
+      "nome": "Gabriel Sousa Carvalho",
+      "telefone": "85999993333",
+      "email": "gabriel@exemplo.com",
+      "observacoes": "Cliente VIP"
+    }
+  },
+  {
+    "model": "reservas.garcom",
+    "pk": 1,
+    "fields": {
+      "nome": "Pedro Rafael Rocha",
+      "matricula": "GAR-001",
+      "telefone": "85988884444",
+      "turno": "jantar"
+    }
+  },
+  {
+    "model": "reservas.garcom",
+    "pk": 2,
+    "fields": {
+      "nome": "Arthur Almeida Pereira",
+      "matricula": "GAR-002",
+      "telefone": "85988885555",
+      "turno": "almoco"
+    }
+  },
+  {
+    "model": "reservas.reserva",
+    "pk": 1,
+    "fields": {
+      "mesa": 2,
+      "cliente": 1,
+      "garcom": 1,
+      "numero_pessoas": 4,
+      "data_hora": "2026-12-15T20:00:00-03:00",
+      "status": "confirmada",
+      "observacoes": "Jantar em família",
+      "criado_em": "2026-12-09T12:00:00-03:00",
+      "atualizado_em": "2026-12-09T12:00:00-03:00"
+    }
+  },
+  {
+    "model": "reservas.reserva",
+    "pk": 2,
+    "fields": {
+      "mesa": 1,
+      "cliente": 2,
+      "garcom": null,
+      "numero_pessoas": 2,
+      "data_hora": "2026-12-15T21:00:00-03:00",
+      "status": "cancelada",
+      "observacoes": "Cliente desmarcou por telefone",
+      "criado_em": "2026-12-09T12:05:00-03:00",
+      "atualizado_em": "2026-12-09T12:05:00-03:00"
+    }
+  },
+  {
+    "model": "reservas.reserva",
+    "pk": 3,
+    "fields": {
+      "mesa": 3,
+      "cliente": 3,
+      "garcom": 2,
+      "numero_pessoas": 8,
+      "data_hora": "2026-12-16T13:00:00-03:00",
+      "status": "confirmada",
+      "observacoes": "Almoço corporativo",
+      "criado_em": "2026-12-09T12:10:00-03:00",
+      "atualizado_em": "2026-12-09T12:10:00-03:00"
+    }
+  }
+]
